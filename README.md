@@ -22,5 +22,10 @@ npm install
 ```bash
 npm run dev
 ```
+### 4. Run Tests
+
+```bash
+npm run test
+```
 
 The frontend will run on [http://localhost:5173](http://localhost:5173)
