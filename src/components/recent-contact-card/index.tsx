@@ -1,3 +1,5 @@
+// Common components
+import { Avatar } from '@components/ui';
 // Utilities
 import { composeClassNames } from '@utils';
 // Types
@@ -17,9 +19,7 @@ export default function RecentContactCard({ contact, className }: RecentContactC
         className,
       ])}
     >
-      <div className="bg-secondary/60 size-12 rounded-full">
-        <img src={contact.avatar} alt={`${fullName}'s avatar`} />
-      </div>
+      <Avatar avatar={contact.avatar} username={fullName} />
       <p className="text-base font-medium">{fullName}</p>
     </div>
   );
