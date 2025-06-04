@@ -1,7 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { BrowserRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
-// Component
 import ContactCard from '.';
 // Types
 import type { Contact } from '@/types/contact';
