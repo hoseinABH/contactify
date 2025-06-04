@@ -7,14 +7,19 @@ export const useContacts = (search: string) => {
   return useInfiniteQuery({
     queryKey: ['contacts', search],
     queryFn: ({ pageParam = 0 }) => {
+      const where = search
+        ? {
+            or: [
+              { first_name: { contains: search } },
+              { last_name: { contains: search } },
+              { phone: { contains: search } },
+            ],
+          }
+        : {};
       return ContactsServices.getAllContacts({
         limit: 10,
         skip: pageParam,
-        where: {
-          first_name: search ? { contains: search } : undefined,
-          last_name: search ? { contains: search } : undefined,
-          mobile: search ? { contains: search } : undefined,
-        },
+        where,
       });
     },
     getNextPageParam: (lastPage, pages) => {
