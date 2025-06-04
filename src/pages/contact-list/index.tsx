@@ -62,7 +62,7 @@ export default function ContactList() {
       </div>
       <div className="space-y-4 px-6">
         <Heading>Contacts</Heading>
-        <div className="space-y-6">
+        <div className="flex flex-col gap-y-6">
           <QueryStatus status={status} loader={<ContactsLoader />}>
             {data?.pages.flatMap((page) =>
               page.items.length ? (
