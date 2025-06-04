@@ -1,12 +1,21 @@
 // Common components
 import { ContactCard, RecentContactCard } from '@components';
 import { SearchIcon } from '@components/icons';
-import { Input } from '@components/ui';
+import { Input, Spinner } from '@components/ui';
 // Hooks
-import { useState } from 'react';
+import { useContacts } from '@hooks/use-contacts';
+import { useEffect, useState } from 'react';
+import { useInView } from 'react-intersection-observer';
 
 export default function ContactList() {
   const [search, setSearch] = useState('');
+  const { data, fetchNextPage, hasNextPage, isFetchingNextPage } = useContacts(search);
+  const { ref, inView } = useInView();
+
+  useEffect(() => {
+    if (inView && hasNextPage) fetchNextPage();
+  }, [inView, hasNextPage, fetchNextPage]);
+
   return (
     <div className="space-y-6 py-6">
       <div className="px-6">
@@ -43,23 +52,12 @@ export default function ContactList() {
       <div className="space-y-4 px-6">
         <h2 className="text-xl font-semibold">Contacts</h2>
         <div className="space-y-6">
-          <ContactCard
-            contact={{
-              first_name: 'Jabez',
-              last_name: 'Robberts',
-              email: 'jrobberts0@a8.net',
-              gender: 'Genderfluid',
-              phone: '1787525707',
-              note: 'Integer ac leo. Pellentesque ultrices mattis odio. Donec vitae nisi.',
-              telegram: 'jrobberts0',
-              avatar: 'https://robohash.org/nihildictadistinctio.png?size=300x300&set=set1',
-              company: 'Twitterwire',
-              address: null,
-              createdAt: 1637996519400,
-              updatedAt: 1637996519400,
-              id: 1,
-            }}
-          />
+          {data?.pages.flatMap((page) =>
+            page.items.map((contact) => <ContactCard key={contact.id} contact={contact} />),
+          )}
+        </div>
+        <div ref={ref} className="flex h-12 items-center justify-center">
+          {isFetchingNextPage ? <Spinner /> : null}
         </div>
       </div>
     </div>

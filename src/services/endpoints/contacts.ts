@@ -1,6 +1,6 @@
 import FetchClient from '../base';
 // Types
-import type { GetAllContactsResponse } from '@/types/contact';
+import type { GetAllContactsQuery, GetAllContactsResponse } from '@/types/contact';
 
 class ContactsProvider {
   private client: FetchClient;
@@ -9,8 +9,13 @@ class ContactsProvider {
       baseUrl: import.meta.env.VITE_API_URL,
     });
   }
-  getAllContacts(): Promise<GetAllContactsResponse> {
-    return this.client.get<GetAllContactsResponse>('/passenger');
+  getAllContacts(query: GetAllContactsQuery): Promise<GetAllContactsResponse> {
+    const url = new URLSearchParams();
+    if (query.limit) url.append('limit', String(query.limit));
+    if (query.skip) url.append('skip', String(query.skip));
+    if (query.where) url.append('where', JSON.stringify(query.where));
+    if (query.sort) url.append('sort', query.sort);
+    return this.client.get<GetAllContactsResponse>(`/passenger?${url.toString()}`);
   }
 }
 

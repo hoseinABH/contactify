@@ -27,3 +27,10 @@ export interface GetAllContactsResponse {
   meta: MetaData;
   items: Contact[];
 }
+
+export interface GetAllContactsQuery {
+  skip?: number;
+  limit?: number;
+  where?: Record<string, any>;
+  sort?: string;
+}
