@@ -1,6 +1,6 @@
 import FetchClient from '../base';
 // Types
-import type { GetAllContactsQuery, GetAllContactsResponse } from '@/types/contact';
+import type { Contact, GetAllContactsQuery, GetAllContactsResponse } from '@/types/contact';
 
 class ContactsProvider {
   private client: FetchClient;
@@ -16,6 +16,9 @@ class ContactsProvider {
     if (query.where) url.append('where', JSON.stringify(query.where));
     if (query.sort) url.append('sort', query.sort);
     return this.client.get<GetAllContactsResponse>(`/passenger?${url.toString()}`);
+  }
+  getContactById(contactId: string): Promise<Contact> {
+    return this.client.get<Contact>(`/passenger/${contactId}`);
   }
 }
 

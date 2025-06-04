@@ -12,7 +12,7 @@ interface QueryLoaderProps {
 }
 
 export default function QueryLoader({
-  loader = <Spinner />,
+  loader = <Spinner wrapperClass="justify-center" />,
   error = <p className="text-muted-foreground text-sm">Somethings went wrong.</p>,
   children,
   status,

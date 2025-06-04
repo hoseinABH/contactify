@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 // Common components
 import { Avatar } from '@components/ui';
 // Utilities
@@ -13,18 +14,20 @@ export interface ContactCardProps {
 export default function ContactCard({ contact, className }: ContactCardProps) {
   const fullName = `${contact.first_name} ${contact.last_name}`;
   return (
-    <div
-      className={composeClassNames(['flex items-start gap-4', className])}
-      aria-labelledby={`contact-${contact.id}`}
-    >
-      <Avatar avatar={contact.avatar} username={fullName} />
-      <div className="min-w-0 flex-1">
-        <p id={`contact-${contact.id}`} className="text-base font-medium">
-          {fullName}
-        </p>
-        <span className="text-muted-foreground text-sm">{contact.phone}</span>
+    <Link to={`/contacts/${contact.id}`}>
+      <div
+        className={composeClassNames(['flex items-start gap-4', className])}
+        aria-labelledby={`contact-${contact.id}`}
+      >
+        <Avatar avatar={contact.avatar} username={fullName} />
+        <div className="min-w-0 flex-1">
+          <p id={`contact-${contact.id}`} className="text-base font-medium">
+            {fullName}
+          </p>
+          <span className="text-muted-foreground text-sm">{contact.phone}</span>
+        </div>
       </div>
-    </div>
+    </Link>
   );
 }
 

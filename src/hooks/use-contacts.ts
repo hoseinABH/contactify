@@ -1,9 +1,11 @@
 // Services
 import ContactsServices from '@services/endpoints/contacts';
 // Hooks
-import { useInfiniteQuery } from '@tanstack/react-query';
+import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
+// Types
+import type { Contact } from '@/types/contact';
 
-export const useContacts = (search: string) => {
+export function useContacts(search: string) {
   return useInfiniteQuery({
     queryKey: ['contacts', search],
     queryFn: ({ pageParam = 0 }) => {
@@ -28,4 +30,12 @@ export const useContacts = (search: string) => {
     },
     initialPageParam: 0,
   });
-};
+}
+
+export function useContact(contactId: string) {
+  return useQuery<Contact>({
+    queryKey: ['contact', contactId],
+    queryFn: () => ContactsServices.getContactById(contactId),
+    enabled: !!contactId,
+  });
+}
