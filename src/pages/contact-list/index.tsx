@@ -8,8 +8,8 @@ import { useState } from 'react';
 export default function ContactList() {
   const [search, setSearch] = useState('');
   return (
-    <div className="space-y-6 py-8">
-      <div className="px-4">
+    <div className="space-y-6 py-6">
+      <div className="px-6">
         <Input
           startIcon={<SearchIcon className="text-muted-foreground" />}
           placeholder="Search Contacts"
@@ -19,8 +19,8 @@ export default function ContactList() {
         />
       </div>
       <div className="space-y-4">
-        <h2 className="px-4 text-xl font-semibold">Most Visited</h2>
-        <div className="no-scrollbar flex flex-nowrap items-center gap-6 overflow-x-auto px-4">
+        <h2 className="px-6 text-xl font-semibold">Most Visited</h2>
+        <div className="no-scrollbar flex flex-nowrap items-center gap-6 overflow-x-auto px-6">
           <RecentContactCard
             contact={{
               first_name: 'Jabez',
@@ -40,7 +40,7 @@ export default function ContactList() {
           />
         </div>
       </div>
-      <div className="space-y-4 px-4">
+      <div className="space-y-4 px-6">
         <h2 className="text-xl font-semibold">Contacts</h2>
         <div className="space-y-6">
           <ContactCard
