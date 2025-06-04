@@ -1,5 +1,12 @@
 // Common components
-import { ContactCard, ContactCardSkelton, QueryStatus, RecentContactCard } from '@components';
+import {
+  ContactCard,
+  ContactCardSkelton,
+  Heading,
+  HorizontalScroll,
+  QueryStatus,
+  RecentContactCard,
+} from '@components';
 import { SearchIcon } from '@components/icons';
 import { Input, Spinner } from '@components/ui';
 // Hooks
@@ -32,8 +39,8 @@ export default function ContactList() {
         />
       </div>
       <div className="space-y-4">
-        <h2 className="px-6 text-xl font-semibold">Most Visited</h2>
-        <div className="no-scrollbar flex flex-nowrap items-center gap-6 overflow-x-auto px-6">
+        <Heading className="px-6">Frequently Visited</Heading>
+        <HorizontalScroll>
           <RecentContactCard
             contact={{
               first_name: 'Jabez',
@@ -51,10 +58,10 @@ export default function ContactList() {
               id: 1,
             }}
           />
-        </div>
+        </HorizontalScroll>
       </div>
       <div className="space-y-4 px-6">
-        <h2 className="text-xl font-semibold">Contacts</h2>
+        <Heading>Contacts</Heading>
         <div className="space-y-6">
           <QueryStatus status={status} loader={<ContactsLoader />}>
             {data?.pages.flatMap((page) =>
