@@ -22,7 +22,9 @@ export default function ContactDetails() {
         <div className="flex flex-col items-center justify-center">
           <Avatar avatar={data?.avatar!} username={fullName} className="mb-2 size-24" />
           <Heading>{fullName}</Heading>
-          <p className="text-muted-foreground text-lg">{data?.phone}</p>
+          <a href={`tel:${data?.phone}`} className="text-muted-foreground text-lg">
+            {data?.phone}
+          </a>
         </div>
         <div className="space-y-4">
           <InfoBox label="Email" value={data?.email} />
