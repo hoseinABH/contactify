@@ -1,4 +1,5 @@
 // Common components
+import { ContactCard, RecentContactCard } from '@components';
 import { SearchIcon } from '@components/icons';
 import { Input } from '@components/ui';
 // Hooks
@@ -7,14 +8,60 @@ import { useState } from 'react';
 export default function ContactList() {
   const [search, setSearch] = useState('');
   return (
-    <div className="px-4 py-6">
-      <Input
-        startIcon={<SearchIcon className="text-muted-foreground" />}
-        placeholder="Search Contacts"
-        type="search"
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-      />
+    <div className="space-y-6 py-8">
+      <div className="px-4">
+        <Input
+          startIcon={<SearchIcon className="text-muted-foreground" />}
+          placeholder="Search Contacts"
+          type="search"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+      </div>
+      <div className="space-y-4">
+        <h2 className="px-4 text-xl font-semibold">Most Visited</h2>
+        <div className="no-scrollbar flex flex-nowrap items-center gap-6 overflow-x-auto px-4">
+          <RecentContactCard
+            contact={{
+              first_name: 'Jabez',
+              last_name: 'Robberts',
+              email: 'jrobberts0@a8.net',
+              gender: 'Genderfluid',
+              phone: '1787525707',
+              note: 'Integer ac leo. Pellentesque ultrices mattis odio. Donec vitae nisi.',
+              telegram: 'jrobberts0',
+              avatar: 'https://robohash.org/nihildictadistinctio.png?size=300x300&set=set1',
+              company: 'Twitterwire',
+              address: null,
+              createdAt: 1637996519400,
+              updatedAt: 1637996519400,
+              id: 1,
+            }}
+          />
+        </div>
+      </div>
+      <div className="space-y-4 px-4">
+        <h2 className="text-xl font-semibold">Contacts</h2>
+        <div className="space-y-6">
+          <ContactCard
+            contact={{
+              first_name: 'Jabez',
+              last_name: 'Robberts',
+              email: 'jrobberts0@a8.net',
+              gender: 'Genderfluid',
+              phone: '1787525707',
+              note: 'Integer ac leo. Pellentesque ultrices mattis odio. Donec vitae nisi.',
+              telegram: 'jrobberts0',
+              avatar: 'https://robohash.org/nihildictadistinctio.png?size=300x300&set=set1',
+              company: 'Twitterwire',
+              address: null,
+              createdAt: 1637996519400,
+              updatedAt: 1637996519400,
+              id: 1,
+            }}
+          />
+        </div>
+      </div>
     </div>
   );
 }
