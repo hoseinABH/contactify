@@ -6,9 +6,9 @@ import {
   HorizontalScroll,
   QueryStatus,
   RecentContactCard,
+  SearchBar,
 } from '@components';
-import { SearchIcon } from '@components/icons';
-import { Input, Spinner } from '@components/ui';
+import { Spinner } from '@components/ui';
 // Utilities
 import { getFrequentlyVisited } from '@utils';
 // Hooks
@@ -40,13 +40,7 @@ export default function ContactList() {
   return (
     <div className="space-y-6 py-6">
       <div className="px-6">
-        <Input
-          startIcon={<SearchIcon className="text-muted-foreground" />}
-          placeholder="Search Contacts"
-          type="search"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
+        <SearchBar searchTerm={search} onSearch={setSearch} />
       </div>
       {frequentlyVisitedContacts.length && !debouncedSearch ? (
         <div className="space-y-4">
