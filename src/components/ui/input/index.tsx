@@ -7,7 +7,7 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   endIcon?: ReactNode;
 }
 const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ className, startIcon, onChange, inputMode, endIcon, type, value, ...props }, ref) => {
+  ({ className, startIcon, inputMode, endIcon, type, value, ...props }, ref) => {
     return (
       <div
         className={composeClassNames([
