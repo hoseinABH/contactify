@@ -16,3 +16,14 @@ export interface Contact {
   updatedAt: number;
   id: number;
 }
+
+export interface MetaData {
+  skipped: number;
+  limit: number;
+  total: number;
+  criteria: Record<string, any>;
+}
+export interface GetAllContactsResponse {
+  meta: MetaData;
+  items: Contact[];
+}
