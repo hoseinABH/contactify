@@ -1,8 +1,9 @@
+// Common components
+import { Avatar } from '@components/ui';
 // Utilities
 import { composeClassNames } from '@utils';
 // Types
 import type { Contact } from '@/types/contact';
-
 export interface ContactCardProps {
   contact: Contact;
   className?: string;
@@ -15,9 +16,7 @@ export default function ContactCard({ contact, className }: ContactCardProps) {
       className={composeClassNames(['flex items-start gap-4', className])}
       aria-labelledby={`contact-${contact.id}`}
     >
-      <div className="bg-primary/60 size-12 rounded-full">
-        <img src={contact.avatar} alt={`${fullName}'s avatar`} />
-      </div>
+      <Avatar avatar={contact.avatar} username={fullName} />
       <div className="min-w-0 flex-1">
         <p id={`contact-${contact.id}`} className="text-base font-medium">
           {fullName}
