@@ -1,5 +1,5 @@
 // Common components
-import { ContactCard, RecentContactCard } from '@components';
+import { ContactCard, ContactCardSkelton, QueryStatus, RecentContactCard } from '@components';
 import { SearchIcon } from '@components/icons';
 import { Input, Spinner } from '@components/ui';
 // Hooks
@@ -12,7 +12,8 @@ export default function ContactList() {
   const [search, setSearch] = useState('');
   const debouncedSearch = useDebounce(search);
 
-  const { data, fetchNextPage, hasNextPage, isFetchingNextPage } = useContacts(debouncedSearch);
+  const { data, status, fetchNextPage, hasNextPage, isFetchingNextPage } =
+    useContacts(debouncedSearch);
   const { ref, inView } = useInView();
 
   useEffect(() => {
@@ -55,9 +56,17 @@ export default function ContactList() {
       <div className="space-y-4 px-6">
         <h2 className="text-xl font-semibold">Contacts</h2>
         <div className="space-y-6">
-          {data?.pages.flatMap((page) =>
-            page.items.map((contact) => <ContactCard key={contact.id} contact={contact} />),
-          )}
+          <QueryStatus status={status} loader={<ContactsLoader />}>
+            {data?.pages.flatMap((page) =>
+              page.items.length ? (
+                page.items.map((contact) => <ContactCard key={contact.id} contact={contact} />)
+              ) : (
+                <p key="empty-msg" className="text-muted-foreground text-sm">
+                  No contacts found.
+                </p>
+              ),
+            )}
+          </QueryStatus>
         </div>
         <div ref={ref} className="flex h-12 items-center justify-center">
           {isFetchingNextPage ? <Spinner /> : null}
@@ -65,4 +74,9 @@ export default function ContactList() {
       </div>
     </div>
   );
+}
+export function ContactsLoader() {
+  return Array.from({ length: 10 }).map((_, index) => (
+    <ContactCardSkelton key={`skeleton-${index}`} />
+  ));
 }
