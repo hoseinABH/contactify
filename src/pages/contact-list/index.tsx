@@ -4,12 +4,15 @@ import { SearchIcon } from '@components/icons';
 import { Input, Spinner } from '@components/ui';
 // Hooks
 import { useContacts } from '@hooks/use-contacts';
+import { useDebounce } from '@hooks/use-debounce';
 import { useEffect, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
 
 export default function ContactList() {
   const [search, setSearch] = useState('');
-  const { data, fetchNextPage, hasNextPage, isFetchingNextPage } = useContacts(search);
+  const debouncedSearch = useDebounce(search);
+
+  const { data, fetchNextPage, hasNextPage, isFetchingNextPage } = useContacts(debouncedSearch);
   const { ref, inView } = useInView();
 
   useEffect(() => {
