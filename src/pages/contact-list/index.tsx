@@ -9,14 +9,24 @@ import {
 } from '@components';
 import { SearchIcon } from '@components/icons';
 import { Input, Spinner } from '@components/ui';
+// Utilities
+import { getFrequentlyVisited } from '@utils';
 // Hooks
 import { useContacts } from '@hooks/use-contacts';
 import { useDebounce } from '@hooks/use-debounce';
 import { useEffect, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
+// Types
+import type { Contact } from '@/types/contact';
 
 export default function ContactList() {
   const [search, setSearch] = useState('');
+  const [frequentlyVisitedContacts, setFrequentlyVisitedContacts] = useState<Contact[]>([]);
+
+  useEffect(() => {
+    const frequent = getFrequentlyVisited();
+    setFrequentlyVisitedContacts(frequent);
+  }, []);
   const debouncedSearch = useDebounce(search);
 
   const { data, status, fetchNextPage, hasNextPage, isFetchingNextPage } =
@@ -38,28 +48,16 @@ export default function ContactList() {
           onChange={(e) => setSearch(e.target.value)}
         />
       </div>
-      <div className="space-y-4">
-        <Heading className="px-6">Frequently Visited</Heading>
-        <HorizontalScroll>
-          <RecentContactCard
-            contact={{
-              first_name: 'Jabez',
-              last_name: 'Robberts',
-              email: 'jrobberts0@a8.net',
-              gender: 'Genderfluid',
-              phone: '1787525707',
-              note: 'Integer ac leo. Pellentesque ultrices mattis odio. Donec vitae nisi.',
-              telegram: 'jrobberts0',
-              avatar: 'https://robohash.org/nihildictadistinctio.png?size=300x300&set=set1',
-              company: 'Twitterwire',
-              address: null,
-              createdAt: 1637996519400,
-              updatedAt: 1637996519400,
-              id: 1,
-            }}
-          />
-        </HorizontalScroll>
-      </div>
+      {frequentlyVisitedContacts.length && !debouncedSearch ? (
+        <div className="space-y-4">
+          <Heading className="px-6">Frequently Visited</Heading>
+          <HorizontalScroll className="items-baseline">
+            {frequentlyVisitedContacts.map((contact) => (
+              <RecentContactCard key={contact.id} contact={contact} />
+            ))}
+          </HorizontalScroll>
+        </div>
+      ) : null}
       <div className="space-y-4 px-6">
         <Heading>Contacts</Heading>
         <div className="flex flex-col gap-y-6">

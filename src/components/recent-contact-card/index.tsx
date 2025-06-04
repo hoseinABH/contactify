@@ -15,12 +15,14 @@ export default function RecentContactCard({ contact, className }: RecentContactC
   return (
     <div
       className={composeClassNames([
-        'bg-muted flex w-full max-w-40 min-w-40 flex-col items-center justify-center gap-3 rounded-lg p-4',
+        'bg-muted flex aspect-square size-full max-w-40 min-w-40 flex-col items-center justify-center rounded-lg',
         className,
       ])}
     >
       <Avatar avatar={contact.avatar} username={fullName} />
-      <p className="text-base font-medium">{fullName}</p>
+      <div className="flex h-12 flex-col justify-end">
+        <p className="text-center text-sm font-medium">{fullName}</p>
+      </div>
     </div>
   );
 }

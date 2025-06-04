@@ -3,13 +3,21 @@ import { Link, useParams } from 'react-router';
 import { Heading, QueryStatus } from '@components';
 import { ArrowLeftIcon } from '@components/icons';
 import { Avatar } from '@components/ui';
+// Utilities
+import { addToFrequentlyVisited } from '@utils';
 // Hooks
 import { useContact } from '@hooks/use-contacts';
+import { useEffect } from 'react';
 
 export default function ContactDetails() {
   const { id } = useParams<{ id: string }>();
-  const { data, status } = useContact(id!);
-  const fullName = `${data?.first_name} ${data?.last_name}`;
+  const { data: contact, status } = useContact(id!);
+  const fullName = `${contact?.first_name} ${contact?.last_name}`;
+  useEffect(() => {
+    if (contact) {
+      addToFrequentlyVisited(contact);
+    }
+  }, [contact]);
   return (
     <div className="space-y-6 p-6">
       <div>
@@ -20,16 +28,16 @@ export default function ContactDetails() {
       </div>
       <QueryStatus status={status}>
         <div className="flex flex-col items-center justify-center">
-          <Avatar avatar={data?.avatar!} username={fullName} className="mb-2 size-24" />
+          <Avatar avatar={contact?.avatar!} username={fullName} className="mb-2 size-24" />
           <Heading>{fullName}</Heading>
-          <a href={`tel:${data?.phone}`} className="text-muted-foreground text-lg">
-            {data?.phone}
+          <a href={`tel:${contact?.phone}`} className="text-muted-foreground text-lg">
+            {contact?.phone}
           </a>
         </div>
         <div className="space-y-4">
-          <InfoBox label="Email" value={data?.email} />
-          <InfoBox label="Gender" value={data?.gender} />
-          <InfoBox label="Company" value={data?.company} />
+          <InfoBox label="Email" value={contact?.email} />
+          <InfoBox label="Gender" value={contact?.gender} />
+          <InfoBox label="Company" value={contact?.company} />
         </div>
       </QueryStatus>
     </div>
