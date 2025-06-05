@@ -29,3 +29,21 @@ npm run test
 ```
 
 The frontend will run on [http://localhost:5173](http://localhost:5173)
+
+
+## 🐳 Run with Docker
+
+### 1. Build the Docker Image
+
+```bash
+docker build --build-arg ENV=production -t contactify .
+```
+
+### 2. Run the Container
+
+```bash
+docker run -p 3000:80 contactify
+```
+
+The dockerized frontend will run on [http://localhost:5173](http://localhost:3000)
+
