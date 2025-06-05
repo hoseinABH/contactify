@@ -45,5 +45,8 @@ docker build --build-arg ENV=production -t contactify .
 docker run -p 3000:80 contactify
 ```
 
-The dockerized frontend will run on [http://localhost:3000](http://localhost:3000)
+- You can view the Dockerized frontend at [http://localhost:3000](http://localhost:3000).
+- Run the backend APIs(modify .env.production if needed.).
+
+
 
