@@ -1,8 +1,8 @@
 // Types
 import type { Contact } from '@/types/contact';
 
-const FREQUENTLY_VISITED_KEY = 'frequently-visited-contacts';
-const MAX_FREQUENT_CONTACTS = 4;
+export const FREQUENTLY_VISITED_KEY = 'frequently-visited-contacts';
+export const MAX_FREQUENT_CONTACTS = 4;
 
 export function getFrequentlyVisited(): Contact[] {
   try {
