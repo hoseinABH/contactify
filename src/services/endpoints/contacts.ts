@@ -15,7 +15,9 @@ class ContactsProvider {
     if (query.skip) url.append('skip', String(query.skip));
     if (query.where) url.append('where', JSON.stringify(query.where));
     if (query.sort) url.append('sort', query.sort);
-    return this.client.get<GetAllContactsResponse>(`/passenger?${url.toString()}`);
+    return this.client.get<GetAllContactsResponse>(`/passenger?${url.toString()}`, {
+      cancelToken: 'search-contacts',
+    });
   }
   getContactById(contactId: string): Promise<Contact> {
     return this.client.get<Contact>(`/passenger/${contactId}`);

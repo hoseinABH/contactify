@@ -7,6 +7,7 @@ export default class FetchClient {
 
   private requestInterceptor?: Interceptor<RequestInit>;
   private responseInterceptor?: Interceptor<Response>;
+  private activeControllers: Record<string, AbortController> = {};
 
   constructor({ baseUrl = '', headers = {}, timeout = 10000 }: FetchClientConfig = {}) {
     this.baseUrl = baseUrl;
@@ -24,9 +25,16 @@ export default class FetchClient {
 
   async request<TResponse = unknown, TBody = unknown>(
     endpoint: string,
-    { method = 'GET', headers = {}, body }: RequestOptions<TBody> = {},
+    { method = 'GET', headers = {}, body, cancelToken }: RequestOptions<TBody> = {},
   ): Promise<TResponse> {
+    if (cancelToken && this.activeControllers[cancelToken]) {
+      console.log('Aborting Previous Requests');
+      this.activeControllers[cancelToken].abort();
+    }
     const controller = new AbortController();
+    if (cancelToken) {
+      this.activeControllers[cancelToken] = controller;
+    }
     const timeoutId = setTimeout(() => controller.abort(), this.timeout);
 
     const url = this.baseUrl + endpoint;
